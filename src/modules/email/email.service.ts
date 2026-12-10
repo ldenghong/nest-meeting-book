@@ -10,7 +10,7 @@ export class EmailService {
     this.transporter = createTransport({
       host: this.configService.get('EMAIL_HOST'),
       port: this.configService.get('EMAIL_PORT'),
-      secure: this.configService.get('EMAIL_SECURE'),
+      secure: this.configService.get<string>('EMAIL_SECURE') === 'true',
       auth: {
         user: this.configService.get('EMAIL_USER'),
         pass: this.configService.get('EMAIL_PASSWORD'),
