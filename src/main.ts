@@ -6,6 +6,7 @@ import { FormatResponseInterceptor } from './interceptor/format-response.interce
 import { InvokeRecordInterceptor } from './interceptor/invoke-record.interceptor.js';
 import { UnloginFilter } from './filter/unlogin.filter.js';
 import { CustomExceptionFilter } from './filter/custom-exception.filter.js';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -21,6 +22,15 @@ async function bootstrap() {
   // 全局异常过滤器
   app.useGlobalFilters(new CustomExceptionFilter());
 
+  const config = new DocumentBuilder()
+    .setTitle('会议室预订系统')
+    .setDescription('api 接口文档')
+    .setVersion('1.0')
+    .addBearerAuth()
+    .build();
+
+  const document = SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup('doc', app, document);
   const configService = app.get(ConfigService);
   await app.listen(configService.get<number>('PORT') ?? 3000);
 }

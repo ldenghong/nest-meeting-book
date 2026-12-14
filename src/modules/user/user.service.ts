@@ -360,7 +360,6 @@ export class UserService {
       },
       skip: skipCount,
       take: pageSize,
-      where: condition,
     });
 
     return {

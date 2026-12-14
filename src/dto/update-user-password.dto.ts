@@ -1,6 +1,11 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsNotEmpty, MinLength } from 'class-validator';
 
 export class UpdateUserPasswordDto {
+  @ApiProperty({
+    description: '新密码（不少于 6 位）',
+    example: '123456',
+  })
   @IsNotEmpty({
     message: '密码不能为空',
   })
@@ -9,6 +14,10 @@ export class UpdateUserPasswordDto {
   })
   password: string;
 
+  @ApiProperty({
+    description: '邮箱',
+    example: '772372756@qq.com',
+  })
   @IsNotEmpty({
     message: '邮箱不能为空',
   })
@@ -20,6 +29,10 @@ export class UpdateUserPasswordDto {
   )
   email: string;
 
+  @ApiProperty({
+    description: '邮箱验证码',
+    example: '123456',
+  })
   @IsNotEmpty({
     message: '验证码不能为空',
   })
